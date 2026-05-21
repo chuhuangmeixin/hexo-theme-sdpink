@@ -1,0 +1,48 @@
+<%
+var music = theme.music || {};
+var tracks = music.tracks || [];
+var musicEnabled = music.enable !== false && tracks.length > 0;
+%>
+<% if (musicEnabled) { %>
+<div class="music-player <%= music.mini === false ? '' : 'is-mini' %>" id="sdpink-music-player" data-autoplay="<%= music.autoplay ? 'true' : 'false' %>" data-loop="<%= music.loop || 'all' %>" data-volume="<%= typeof music.volume === 'number' ? music.volume : 0.55 %>" aria-label="本地音乐播放器">
+    <button class="music-toggle" type="button" aria-label="展开音乐播放器" aria-expanded="false">♫</button>
+    <div class="music-panel">
+        <div class="music-cover" aria-hidden="true"><span>♪</span></div>
+        <div class="music-main">
+            <div class="music-topline">
+                <p class="music-label"><%= music.title || '糖果音乐盒' %></p>
+                <button class="music-close" type="button" aria-label="收起音乐播放器">×</button>
+            </div>
+            <div class="music-info">
+                <strong class="music-title"><%= tracks[0].name || '本地音乐' %></strong>
+                <span class="music-artist"><%= tracks[0].artist || config.title || 'Local' %></span>
+            </div>
+            <div class="music-controls">
+                <button type="button" class="music-prev" aria-label="上一首">‹</button>
+                <button type="button" class="music-play" aria-label="播放或暂停">▶</button>
+                <button type="button" class="music-next" aria-label="下一首">›</button>
+            </div>
+            <div class="music-progress-wrap">
+                <span class="music-current">0:00</span>
+                <input class="music-progress" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+                <span class="music-duration">0:00</span>
+            </div>
+            <div class="music-extra">
+                <button type="button" class="music-mode" aria-label="切换循环模式">列表循环</button>
+                <label class="music-volume-label">音量 <input class="music-volume" type="range" min="0" max="1" step="0.01" value="<%= typeof music.volume === 'number' ? music.volume : 0.55 %>" aria-label="音量"></label>
+            </div>
+            <ol class="music-list">
+                <% tracks.forEach(function(track, index) { %>
+                <li>
+                    <button type="button" class="music-track <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>" data-src="<%= url_for(track.url || track.src || '') %>" data-title="<%= track.name || '本地音乐' %>" data-artist="<%= track.artist || config.title || 'Local' %>">
+                        <span><%= track.name || ('本地音乐 ' + (index + 1)) %></span>
+                        <small><%= track.artist || config.title || 'Local' %></small>
+                    </button>
+                </li>
+                <% }); %>
+            </ol>
+            <audio class="music-audio" preload="metadata"></audio>
+        </div>
+    </div>
+</div>
+<% } %>

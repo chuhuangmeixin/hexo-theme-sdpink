@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+    <%- partial('_partial/head') %>
+</head>
+<body class="sdpink-theme page-static">
+    <%- partial('_partial/header') %>
+    <div class="container">
+        <main class="main" id="main-content">
+            <article class="page cute-article-card">
+                <header class="page-header">
+                    <p class="article-kicker">✦ 可爱页面</p>
+                    <h1 class="page-title"><%= page.title || '页面' %></h1>
+                    <% if (page.description) { %><p class="page-description"><%= page.description %></p><% } %>
+                </header>
+                <div class="page-content">
+                    <%- page.content %>
+                </div>
+            </article>
+        </main>
+        <% if (theme.theme_config && theme.theme_config.layout && theme.theme_config.layout.sidebar) { %>
+            <aside class="sidebar" aria-label="侧边栏">
+                <%- partial('_widget/sidebar') %>
+            </aside>
+        <% } %>
+    </div>
+    <%- partial('_partial/music-player') %>
+    <%- partial('_partial/footer') %>
+    <script src="<%= url_for('js/main.js') %>?v=<%= theme.version || '1.3.0' %>" defer></script>
+</body>
+</html>

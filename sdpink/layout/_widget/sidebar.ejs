@@ -1,0 +1,78 @@
+<section class="widget profile-widget cute-profile">
+    <div class="profile-avatar" aria-hidden="true">♡</div>
+    <h3 class="widget-title"><%= config.author || config.title || '博主' %></h3>
+    <p class="profile-text"><%= config.subtitle || config.description || '欢迎来到我的粉色小窝。' %></p>
+    <div class="profile-pills" aria-label="博客标签">
+        <span>可爱</span>
+        <span>学习</span>
+        <span>日常</span>
+    </div>
+</section>
+
+<div class="sidebar-content">
+    <% if (theme.theme_config && theme.theme_config.home && theme.theme_config.home.show_categories && site.categories && site.categories.length) { %>
+    <section class="widget categories-widget">
+        <h3 class="widget-title">分类目录</h3>
+        <ul class="category-list sidebar-list">
+            <% site.categories.forEach(function(category) { %>
+            <li class="category-item">
+                <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+                <span class="category-count"><%= category.posts.length %></span>
+                <% if (category.children && category.children.length > 0) { %>
+                <ul class="sub-category-list">
+                    <% category.children.forEach(function(subCategory) { %>
+                    <li class="sub-category-item">
+                        <a href="<%= url_for(subCategory.path) %>"><%= subCategory.name %></a>
+                        <span class="category-count"><%= subCategory.posts.length %></span>
+                    </li>
+                    <% }); %>
+                </ul>
+                <% } %>
+            </li>
+            <% }); %>
+        </ul>
+    </section>
+    <% } %>
+
+    <% if (theme.theme_config && theme.theme_config.home && theme.theme_config.home.show_tags && site.tags && site.tags.length) { %>
+    <section class="widget tags-widget">
+        <h3 class="widget-title">标签聚合</h3>
+        <div class="tag-cloud">
+            <% site.tags.forEach(function(tag) { %>
+            <a href="<%= url_for(tag.path) %>" class="tag" style="--tag-size:<%= Math.min(tag.posts.length * 0.06 + 0.85, 1.25) %>rem"># <%= tag.name %></a>
+            <% }); %>
+        </div>
+    </section>
+    <% } %>
+
+    <% if (site.posts && site.posts.length) { %>
+    <section class="widget latest-posts-widget">
+        <h3 class="widget-title">最新文章</h3>
+        <ul class="latest-posts-list sidebar-list">
+            <% site.posts.limit(5).forEach(function(post) { %>
+            <li class="latest-post-item">
+                <a href="<%= url_for(post.path) %>" title="<%= post.title %>"><%= post.title || '未命名文章' %></a>
+                <time class="post-date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'MM-DD') %></time>
+            </li>
+            <% }); %>
+        </ul>
+    </section>
+    <% } %>
+
+    <% if (theme.social) { %>
+    <section class="widget social-widget">
+        <h3 class="widget-title">好伙伴</h3>
+        <div class="social-links">
+            <% if (theme.social.github) { %>
+            <a href="<%= theme.social.github %>" target="_blank" rel="noopener noreferrer" class="social-link github">GitHub</a>
+            <% } %>
+            <% if (theme.social.bilibili) { %>
+            <a href="<%= theme.social.bilibili %>" target="_blank" rel="noopener noreferrer" class="social-link bilibili">哔哩哔哩</a>
+            <% } %>
+            <% if (theme.social.email) { %>
+            <a href="<%= theme.social.email %>" class="social-link email">邮箱</a>
+            <% } %>
+        </div>
+    </section>
+    <% } %>
+</div>

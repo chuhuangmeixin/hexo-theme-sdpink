@@ -1,0 +1,31 @@
+<%
+var siteTitle = config.title || 'Hexo Blog';
+var currentTitle = page && page.title ? page.title + ' | ' + siteTitle : siteTitle;
+var rawDescription = (page && (page.description || page.excerpt)) || config.description || theme.description || '';
+var description = strip_html(rawDescription).replace(/\s+/g, ' ').trim().substring(0, 160);
+var rawKeywords = (page && page.keywords) || config.keywords || '';
+var canonicalUrl = page && page.permalink ? page.permalink : full_url_for((page && page.path) || '/');
+var ogType = page && page.layout === 'post' ? 'article' : 'website';
+var themeVersion = theme.version || '1.3.0';
+%>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="<%= theme.theme_config && theme.theme_config.colors && theme.theme_config.colors.primary || '#ff78bd' %>">
+<% if (description) { %>
+<meta name="description" content="<%= description %>">
+<% } %>
+<% if (rawKeywords) { %>
+<meta name="keywords" content="<%= rawKeywords %>">
+<% } %>
+<link rel="canonical" href="<%= canonicalUrl %>">
+<meta property="og:type" content="<%= ogType %>">
+<meta property="og:title" content="<%= currentTitle %>">
+<% if (description) { %><meta property="og:description" content="<%= description %>"><% } %>
+<meta property="og:url" content="<%= canonicalUrl %>">
+<meta property="og:site_name" content="<%= siteTitle %>">
+<meta name="twitter:card" content="summary">
+<title><%= currentTitle %></title>
+<link rel="icon" href="<%= url_for('img/favicon.ico') %>">
+<link rel="preload" as="image" href="<%= url_for('img/y.png') %>" type="image/png" fetchpriority="high">
+<link rel="stylesheet" href="<%= url_for('css/style.css') %>?v=<%= themeVersion %>">

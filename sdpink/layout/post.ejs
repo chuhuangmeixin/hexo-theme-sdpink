@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+    <%- partial('_partial/head') %>
+</head>
+<body class="sdpink-theme page-post">
+    <%- partial('_partial/header') %>
+    <div class="container">
+        <main class="main" id="main-content">
+            <article class="post cute-article-card">
+                <header class="post-header">
+                    <p class="article-kicker">♡ 甜甜文章</p>
+                    <h1 class="post-title"><%= page.title || '未命名文章' %></h1>
+                    <div class="post-meta">
+                        <time class="post-date" datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+                        <% if (page.updated && page.updated - page.date > 1000) { %>
+                        <time class="post-updated" datetime="<%= date_xml(page.updated) %>">更新：<%= date(page.updated, 'YYYY-MM-DD') %></time>
+                        <% } %>
+                        <% if (page.categories && page.categories.length > 0) { %>
+                        <span class="post-category">
+                            分类：
+                            <% page.categories.forEach(function(category, index) { %>
+                            <a href="<%= url_for(category.path) %>"><%= category.name %></a><% if (index < page.categories.length - 1) { %> / <% } %>
+                            <% }); %>
+                        </span>
+                        <% } %>
+                    </div>
+                    <% if (page.tags && page.tags.length > 0) { %>
+                    <div class="post-tags post-header-tags">
+                        <% page.tags.forEach(function(tag) { %>
+                        <a href="<%= url_for(tag.path) %>" class="tag"># <%= tag.name %></a>
+                        <% }); %>
+                    </div>
+                    <% } %>
+                </header>
+
+                <div class="post-content">
+                    <%- page.content %>
+                </div>
+
+                <footer class="post-footer">
+                    <% if (page.prev || page.next) { %>
+                    <nav class="post-navigation" aria-label="文章导航">
+                        <% if (page.prev) { %>
+                        <div class="prev-post">
+                            <a href="<%= url_for(page.prev.path) %>" title="<%= page.prev.title %>">
+                                <span>上一篇</span>
+                                <%= page.prev.title %>
+                            </a>
+                        </div>
+                        <% } %>
+                        <% if (page.next) { %>
+                        <div class="next-post">
+                            <a href="<%= url_for(page.next.path) %>" title="<%= page.next.title %>">
+                                <span>下一篇</span>
+                                <%= page.next.title %>
+                            </a>
+                        </div>
+                        <% } %>
+                    </nav>
+                    <% } %>
+                </footer>
+            </article>
+        </main>
+        <% if (theme.theme_config && theme.theme_config.layout && theme.theme_config.layout.sidebar) { %>
+            <aside class="sidebar" aria-label="侧边栏">
+                <%- partial('_widget/sidebar') %>
+            </aside>
+        <% } %>
+    </div>
+    <%- partial('_partial/music-player') %>
+    <%- partial('_partial/footer') %>
+    <script src="<%= url_for('js/main.js') %>?v=<%= theme.version || '1.3.0' %>" defer></script>
+</body>
+</html>

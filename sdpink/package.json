@@ -1,0 +1,33 @@
+{
+  "name": "hexo-theme-sdpink",
+  "version": "1.2.0",
+  "description": "奶油粉可爱风 Hexo 主题，优化动效、色彩、SEO、移动端和本地离线音乐播放器",
+  "main": "layout/index.ejs",
+  "scripts": {
+    "check:js": "node --check source/js/main.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chuhuangmeixin/hexo-theme-sdpink.git"
+  },
+  "keywords": [
+    "hexo",
+    "theme",
+    "pink",
+    "cute",
+    "responsive",
+    "seo",
+    "music-player",
+    "offline"
+  ],
+  "author": "楚煌妹芯",
+  "license": "MIT",
+  "engines": {
+    "hexo": ">=5.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "hexo": {
+    "version": ">=5.0.0"
+  }
+}

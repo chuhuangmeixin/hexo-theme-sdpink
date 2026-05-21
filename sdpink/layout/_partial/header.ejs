@@ -1,0 +1,29 @@
+<header class="header">
+    <div class="header-inner">
+        <a class="skip-link" href="#main-content">跳到正文</a>
+        <div class="site-brand">
+            <h1 class="site-title">
+                <a href="<%= url_for('/') %>"><%= config.title || 'Hexo Blog' %></a>
+            </h1>
+            <% if (config.subtitle) { %>
+            <p class="site-subtitle"><%= config.subtitle %></p>
+            <% } %>
+        </div>
+
+        <nav class="nav" id="site-nav" aria-label="主导航">
+            <ul class="nav-list">
+                <% for (var name in theme.menu) { %>
+                <li class="nav-item">
+                    <a href="<%= url_for(theme.menu[name]) %>" class="<%= page.path == theme.menu[name] ? 'active' : '' %>"><%= name %></a>
+                </li>
+                <% } %>
+            </ul>
+        </nav>
+
+        <button type="button" class="mobile-nav-toggle" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+    <%- partial('_partial/head') %>
+</head>
+<body class="sdpink-theme page-home">
+    <%- partial('_partial/header') %>
+    <div class="container">
+        <main class="main" id="main-content">
+            <section class="hero-card cute-hero" aria-label="博客欢迎区">
+                <div class="hero-copy">
+                    <p class="hero-kicker">Sweet Diary · 可爱风博客</p>
+                    <h2>欢迎来到 <%= config.title || '我的博客' %></h2>
+                    <% if (config.subtitle || config.description) { %>
+                    <p><%= config.subtitle || config.description %></p>
+                    <% } else { %>
+                    <p>把学习、生活和闪闪发光的小灵感，都收藏进这本粉色日记里。</p>
+                    <% } %>
+                    <div class="hero-actions">
+                        <a class="btn" href="<%= url_for('/archives/') %>">查看归档</a>
+                        <a class="btn btn-ghost" href="<%= url_for('/about/') %>">关于我</a>
+                    </div>
+                </div>
+                <div class="hero-illustration" aria-hidden="true">
+                    <span class="hero-moon">☁</span>
+                    <span class="hero-heart">♡</span>
+                    <span class="hero-star">✦</span>
+                    <strong>楚煌<br>妹芯</strong>
+                </div>
+                <div class="hero-stats" aria-label="博客统计">
+                    <span><strong><%= site.posts ? site.posts.length : 0 %></strong>文章</span>
+                    <span><strong><%= site.categories ? site.categories.length : 0 %></strong>分类</span>
+                    <span><strong><%= site.tags ? site.tags.length : 0 %></strong>标签</span>
+                </div>
+            </section>
+
+            <% if (theme.theme_config && theme.theme_config.home && theme.theme_config.home.show_latest_posts) { %>
+            <section class="latest-posts">
+                <div class="section-heading">
+                    <h2 class="section-title">最新文章</h2>
+                    <input class="search-input" type="search" placeholder="搜索当前页文章…" aria-label="搜索当前页文章">
+                </div>
+                <div class="post-list">
+                    <% if (page.posts && page.posts.length) { %>
+                        <% page.posts.forEach(function(post) { %>
+                        <article class="post-item cute-post-card">
+                            <span class="post-sticker" aria-hidden="true">✿</span>
+                            <div class="post-header">
+                                <h3 class="post-title">
+                                    <a href="<%= url_for(post.path) %>"><%= post.title || '未命名文章' %></a>
+                                </h3>
+                                <div class="post-meta">
+                                    <time class="post-date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+                                    <% if (post.categories && post.categories.length > 0) { %>
+                                    <span class="post-category">
+                                        <% post.categories.forEach(function(category) { %>
+                                        <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+                                        <% }); %>
+                                    </span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <% if (post.excerpt) { %>
+                            <div class="post-excerpt"><%- post.excerpt %></div>
+                            <% } else if (post.content) { %>
+                            <div class="post-excerpt"><%= strip_html(post.content).replace(/\s+/g, ' ').substring(0, (theme.theme_config && theme.theme_config.post && theme.theme_config.post.excerpt_length) || 180) %>…</div>
+                            <% } %>
+                            <div class="post-footer">
+                                <a href="<%= url_for(post.path) %>" class="read-more" aria-label="阅读《<%= post.title || '未命名文章' %>》全文">阅读全文</a>
+                                <% if (post.tags && post.tags.length > 0) { %>
+                                <div class="post-tags">
+                                    <% post.tags.forEach(function(tag) { %>
+                                    <a href="<%= url_for(tag.path) %>" class="tag"># <%= tag.name %></a>
+                                    <% }); %>
+                                </div>
+                                <% } %>
+                            </div>
+                        </article>
+                        <% }); %>
+                    <% } else { %>
+                        <article class="post-item cute-post-card empty-state">
+                            <h3>还没有文章</h3>
+                            <p>创建第一篇文章后，它会显示在这里。</p>
+                        </article>
+                    <% } %>
+                </div>
+
+                <% if (page.total && page.total > 1) { %>
+                <nav class="pagination" aria-label="分页导航">
+                    <% if (page.prev) { %><a class="prev-page" href="<%= url_for(page.prev_link) %>">上一页</a><% } %>
+                    <span class="page-number">第 <%= page.current %> / <%= page.total %> 页</span>
+                    <% if (page.next) { %><a class="next-page" href="<%= url_for(page.next_link) %>">下一页</a><% } %>
+                </nav>
+                <% } %>
+            </section>
+            <% } %>
+
+            <% if (theme.theme_config && theme.theme_config.home && theme.theme_config.home.show_categories && site.categories && site.categories.length) { %>
+            <section class="categories">
+                <h2 class="section-title">分类目录</h2>
+                <div class="category-list">
+                    <% site.categories.forEach(function(category) { %>
+                    <div class="category-item">
+                        <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+                        <span class="category-count"><%= category.posts.length %></span>
+                    </div>
+                    <% }); %>
+                </div>
+            </section>
+            <% } %>
+
+            <% if (theme.theme_config && theme.theme_config.home && theme.theme_config.home.show_tags && site.tags && site.tags.length) { %>
+            <section class="tags">
+                <h2 class="section-title">标签聚合</h2>
+                <div class="tag-cloud">
+                    <% site.tags.forEach(function(tag) { %>
+                    <a href="<%= url_for(tag.path) %>" class="tag" style="--tag-size:<%= Math.min(tag.posts.length * 0.08 + 0.95, 1.5) %>rem"># <%= tag.name %></a>
+                    <% }); %>
+                </div>
+            </section>
+            <% } %>
+        </main>
+        <% if (theme.theme_config && theme.theme_config.layout && theme.theme_config.layout.sidebar) { %>
+            <aside class="sidebar" aria-label="侧边栏">
+                <%- partial('_widget/sidebar') %>
+            </aside>
+        <% } %>
+    </div>
+    <%- partial('_partial/music-player') %>
+    <%- partial('_partial/footer') %>
+    <script src="<%= url_for('js/main.js') %>?v=<%= theme.version || '1.3.0' %>" defer></script>
+</body>
+</html>

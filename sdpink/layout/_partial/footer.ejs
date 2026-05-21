@@ -1,0 +1,26 @@
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="copyright">
+            <p>&copy; <%= date(Date.now(), 'YYYY') %> <%= config.title || 'Hexo Blog' %>. All rights reserved.</p>
+            <p>本站已运行 <span id="running-time" data-since="<%= config.since || date(Date.now(), 'YYYY-MM-DD') %>">计算中…</span></p>
+        </div>
+
+        <div class="powered-by">
+            <p>Theme <strong><%= theme.name || 'sdpink' %></strong> · Powered by <a href="https://hexo.io" target="_blank" rel="noopener noreferrer">Hexo</a></p>
+        </div>
+
+        <% if (theme.social) { %>
+        <div class="social-links" aria-label="社交链接">
+            <% if (theme.social.github) { %>
+            <a href="<%= theme.social.github %>" target="_blank" rel="noopener noreferrer" class="social-link github">GitHub</a>
+            <% } %>
+            <% if (theme.social.bilibili) { %>
+            <a href="<%= theme.social.bilibili %>" target="_blank" rel="noopener noreferrer" class="social-link bilibili">B站</a>
+            <% } %>
+            <% if (theme.social.email) { %>
+            <a href="<%= theme.social.email %>" class="social-link email">邮箱</a>
+            <% } %>
+        </div>
+        <% } %>
+    </div>
+</footer>
